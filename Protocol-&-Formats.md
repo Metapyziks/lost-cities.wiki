@@ -8,7 +8,7 @@
 ### PlayerView Object
 | Property | Type | Description |
 | -------- | ---- | ----------- |
-| Seed     | Integer | A number your bot should use when initializing any PRNG, so that it acts deterministically. This number will be the same for each turn. The value will be between -2,147,483,648 and 2,147,483,647 inclusive. |
+| Seed     | Integer | A number your bot must use when initializing any PRNG, so that it acts deterministically. This number will be the same for each turn. The value will be between -2,147,483,648 and 2,147,483,647 inclusive. |
 | DeckCount | Integer | How many cards remain in the deck. The game ends when the last card is drawn. |
 | Hand | Array<[Card](#card-object)> | Which cards are currently in your hand. Newly drawn cards are inserted at the end of the array. |
 | PlayerExpeditions | Map<[CardColor](#cardcolor-enum), Array<[Card](#card-object)>> | For each color, which cards have you previously played into an expedition. They are sorted with most recently played last, so by ascending value.
