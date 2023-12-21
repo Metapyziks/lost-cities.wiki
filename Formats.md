@@ -1,5 +1,5 @@
 ## Procedure
-* Your bot will receive a [PlayerView](#playerview-object) over standard input, encoded as JSON in one line per turn.
+* Your bot will receive a [PlayerView](#playerview-object) over standard input, encoded in one line of JSON, once per turn.
 * It must then respond with a [PlayerAction](#playeraction-object) over standard output, again in one line of JSON.
 * If your bot ever receives a line that isn't valid JSON, you can interpret that as the game being over and your bot must then exit.
 * If your bot ever outputs an invalid move, it will be disqualified and lose the game.
