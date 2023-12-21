@@ -148,7 +148,7 @@ Here's an example [PlayerView](#playerview-object), with some formatting applied
 ```
 
 ### PlayerAction
-A valid action that might be written in response, which discards the White Two and draws from the deck:
+A valid [PlayerAction](#playeraction-object) that might be written in response, which discards the White Two and draws from the deck:
 
 ```json
 {"PlayedCard":{"Color":"White","Value":"Two"},"Discarded":true}
