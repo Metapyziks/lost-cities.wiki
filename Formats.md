@@ -52,3 +52,110 @@
 | PlayedCard | [Card](#card-object) | The card from your hand you will either discard or play to an expedition. |
 | Discarded | Boolean | If true, the played card will be discarded. Otherwise, it will be played to the expedition of its color. |
 | DrawnCard | [Card](#card-object)? | Either a card from the top of a discard pile that you wish to draw, or null to draw blindly from the deck. |
+
+## Example
+### PlayerView
+Here's an example [PlayerView](#playerview-object), with some formatting applied:
+
+```json
+{
+    "Seed": -350347962,
+    "DeckCount": 10,
+    "Hand": [
+        { "Color": "Red", "Value": "Three" },
+        { "Color": "White", "Value": "Two" },
+        { "Color": "White", "Value": "Wager" },
+        { "Color": "Blue", "Value": "Six" },
+        { "Color": "Blue", "Value": "Wager" },
+        { "Color": "Green", "Value": "Nine" },
+        { "Color": "Blue", "Value": "Five" },
+        { "Color": "Red", "Value": "Two" }
+    ],
+    "PlayerExpeditions": {
+        "Red": [
+            { "Color": "Red", "Value": "Nine" }
+        ],
+        "Green": [
+            { "Color": "Green", "Value": "Wager" },
+            { "Color": "Green", "Value": "Four" },
+            { "Color": "Green", "Value": "Ten" }
+        ],
+        "Blue": [
+            { "Color": "Blue", "Value": "Two" },
+            { "Color": "Blue", "Value": "Four" },
+            { "Color": "Blue", "Value": "Seven" },
+            { "Color": "Blue", "Value": "Nine" },
+            { "Color": "Blue", "Value": "Ten" }
+        ],
+        "White": [
+            { "Color": "White", "Value": "Wager" },
+            { "Color": "White", "Value": "Four" },
+            { "Color": "White", "Value": "Five" },
+            { "Color": "White", "Value": "Nine" }
+        ],
+        "Yellow": [
+            { "Color": "Yellow", "Value": "Four" },
+            { "Color": "Yellow", "Value": "Nine" },
+            { "Color": "Yellow", "Value": "Ten" }
+        ]
+    },
+    "OpponentExpeditions": {
+        "Red": [
+            { "Color": "Red", "Value": "Wager" },
+            { "Color": "Red", "Value": "Eight" }
+        ],
+        "Green": [
+            { "Color": "Green", "Value": "Wager" },
+            { "Color": "Green", "Value": "Seven" }
+        ],
+        "Blue": [
+            { "Color": "Blue", "Value": "Wager" },
+            { "Color": "Blue", "Value": "Wager" }
+        ],
+        "White": [
+            { "Color": "White", "Value": "Six" },
+            { "Color": "White", "Value": "Eight" }
+        ],
+        "Yellow": [
+            { "Color": "Yellow", "Value": "Three" },
+            { "Color": "Yellow", "Value": "Six" },
+            { "Color": "Yellow", "Value": "Eight" }
+        ]
+    },
+    "Discarded": {
+        "Red": [],
+        "Green": [],
+        "Blue": [
+            { "Color": "Blue", "Value": "Three" }
+        ],
+        "White": [
+            { "Color": "White", "Value": "Three" }
+        ],
+        "Yellow": [
+            { "Color": "Yellow", "Value": "Wager" },
+            { "Color": "Yellow", "Value": "Wager" },
+            { "Color": "Yellow", "Value": "Two" },
+            { "Color": "Yellow", "Value": "Seven" },
+            { "Color": "Yellow", "Value": "Five" }
+        ]
+    },
+    "LastAction": {
+        "PlayedCard": { "Color": "Yellow", "Value": "Five" },
+        "Discarded": true,
+        "DrawnCard": { "Color": "Red", "Value": "Wager" }
+    }
+}
+```
+
+### PlayerAction
+A valid action that might be written in response, which discards the White Two and draws from the deck:
+
+```json
+{"PlayedCard":{"Color":"White","Value":"Two"},"Discarded":true}
+```
+
+Alternatively, to draw the Blue Three:
+
+```json
+{"PlayedCard":{"Color":"White","Value":"Two"},"Discarded":true,"DrawnCard":{ "Color": "Blue", "Value": "Three" }}
+```
