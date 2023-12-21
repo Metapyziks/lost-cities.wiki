@@ -1,4 +1,4 @@
-## Procedure
+## Protocol
 * Your bot will receive a [PlayerView](#playerview-object) over standard input, encoded in one line of JSON, once per turn.
 * It must then respond with a [PlayerAction](#playeraction-object) over standard output, again in one line of JSON.
 * If your bot ever receives a line that isn't valid JSON, you can interpret that as the game being over and your bot must then exit.
